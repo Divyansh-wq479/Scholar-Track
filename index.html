@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholar Track Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="authOverlay" class="login-overlay">
+        <div class="login-card">
+            <div id="authHeader">
+                <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h2 id="authTitle">Welcome Back</h2>
+                <p id="authSubtitle">Your offline study journey continues here.</p>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="emailInput" placeholder="Email Address">
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="passInput" placeholder="Password">
+            </div>
+            <button onclick="handleAuth()" id="primaryAuthBtn" class="btn-auth">
+                Sign In <i class="fas fa-arrow-right"></i>
+            </button>
+            <p class="auth-toggle">
+                <span id="toggleText">New here?</span> 
+                <a href="#" onclick="toggleAuthMode()" id="toggleLink">Create Account</a>
+            </p>
+        </div>
+    </div>
+
+    <nav>
+        <h1><i class="fas fa-graduation-cap"></i> Scholar Track</h1>
+        <div class="nav-item active" onclick="showSection('home')">
+            <span><i class="fas fa-desktop"></i> Dashboard</span>
+        </div>
+        <div class="sidebar-label">
+            <span>SUBJECTS</span> <button class="add-btn" onclick="addSubject()">+</button>
+        </div>
+        <div id="subjectListContainer"></div>
+        <div class="sidebar-label"><span>TOOLS</span></div>
+        <div class="nav-item" onclick="toggleDarkMode()">
+            <span><i class="fas fa-moon"></i> Dark Mode</span>
+        </div>
+        <div class="nav-item streak-display">
+            <span><i class="fas fa-fire"></i> Streak: <span id="streakCount">0</span> Days</span>
+        </div>
+        <div class="nav-item" onclick="logout()" style="margin-top: auto; color: #94a3b8;">
+            <span><i class="fas fa-sign-out-alt"></i> Logout</span>
+        </div>
+    </nav>
+
+    <main>
+        <div class="header">
+            <div>
+                <h2 id="currentSubjectTitle">Subject: Loading...</h2>
+                <div class="mode-toggle">
+                    <button onclick="setMode('stopwatch')" id="modeStopwatch" class="active-mode">Stopwatch</button>
+                    <button onclick="setMode('pomodoro')" id="modePomo">Pomodoro</button>
+                </div>
+            </div>
+            <div class="timer-card">
+                <div id="timer-display">00:00:00</div>
+                <div class="timer-controls">
+                    <button class="btn-timer btn-start" onclick="startTimer()"><i class="fas fa-play"></i></button>
+                    <button class="btn-timer btn-stop" onclick="stopTimer()"><i class="fas fa-pause"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div id="homeSection">
+            <div class="main-grid">
+                <div class="left-col">
+                    <div class="goal-container">
+                        <div class="goal-header"><span>Daily Goal</span> <span id="goalPercent">0%</span></div>
+                        <div class="progress-bg"><div id="goalBar"></div></div>
+                    </div>
+                    
+                    <div class="task-section">
+                        <h3><i class="fas fa-tasks"></i> Tasks</h3>
+                        <div class="task-input">
+                            <input type="text" id="newTaskInput" placeholder="What needs to be done?">
+                            <button onclick="addTask()"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <div id="taskList"></div>
+                    </div>
+
+                    <div class="pdf-viewer-section" style="background: var(--bg-card); padding: 25px; border-radius: 20px; box-shadow: var(--shadow); margin-top: 25px; border: 1px solid var(--border-color);">
+                        <h3><i class="fas fa-file-pdf"></i> Study Material</h3>
+                        <input type="file" id="pdfUploader" accept="application/pdf" style="margin-bottom: 10px; width: 100%; color: var(--text-primary);">
+                        <iframe id="pdfFrame" style="width: 100%; height: 400px; display: none; border: 1px solid var(--border-color); border-radius: 10px;"></iframe>
+                    </div>
+                </div>
+                
+                <div class="right-col">
+                    <div class="attendance-section">
+                        <h3 id="attendanceHeader"><i class="fas fa-calendar-day"></i> Today's Schedule</h3>
+                        <div id="allAttendanceList" style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
+                            </div>
+                    </div>
+
+                    <div class="notes-section" style="margin-top: 25px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h3 style="margin-bottom: 0;"><i class="fas fa-pen-fancy"></i> Notes</h3>
+                            <button onclick="downloadNotesPDF()" style="padding: 8px 15px; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: bold;">
+                                <i class="fas fa-download"></i> Save PDF
+                            </button>
+                        </div>
+                        <textarea id="subjectNotes" placeholder="Start typing..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
